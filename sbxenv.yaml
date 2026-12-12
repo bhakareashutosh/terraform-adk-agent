@@ -1,0 +1,26 @@
+# Declarative Docker Sandboxes (sbx) Environment Configuration
+# Docs: https://docs.docker.com/ai/sandboxes/
+# Usage:
+#   sbx env plan
+#   sbx env create
+#   sbx exec terraform-adk-sbx -- docker compose up --build -d
+#   sbx env rm
+
+schemaVersion: "1"
+name: terraform-adk-sbx
+agent: shell
+workspace: ./tf-automation-agent
+
+env:
+  GOOGLE_GENAI_USE_VERTEXAI: "FALSE"
+  MODEL_NAME: "gemini-2.5-flash"
+  WORKSPACE_DIR: "/app/workspace"
+  TF_DATA_DIR: "/tmp/.terraform"
+
+ports:
+  - sandbox: 8000
+    host: 8000
+
+sandboxOptions:
+  cpus: 2
+  memory: 4g

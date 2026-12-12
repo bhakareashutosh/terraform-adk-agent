@@ -11,16 +11,17 @@
 [![Gemini AI](https://img.shields.io/badge/Gemini_AI-Powered-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](https://aistudio.google.com/)
 [![Marathi Chat](https://img.shields.io/badge/%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80_AI-Marathi_Chat-F97316?style=for-the-badge)](#overview)
 [![Terraform](https://img.shields.io/badge/Terraform-HCL_IaC-844FBA?style=for-the-badge&logo=terraform&logoColor=white)](https://developer.hashicorp.com/terraform)
-[![Docker](https://img.shields.io/badge/Docker-Sandboxed-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![Docker Sandboxes sbx](https://img.shields.io/badge/Docker_Sandboxes-sbx_microVM-2496ED?style=for-the-badge&logo=docker&logoColor=white)](#sandbox-launcher)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 
 <!-- ONE-CLICK DOCKER SANDBOX DEPLOYMENT -->
-### 🚀 Deploy This Docker Sandbox (1-Click Cloud or 1-Command Local)
+### 🚀 Deploy in Docker Sandbox (`sbx` microVM) or Cloud
+
+[![Deploy with Docker sbx](https://img.shields.io/badge/%F0%9F%93%A6_Deploy_in_Docker_Sandbox_(sbx)-2496ED?style=for-the-badge&logo=docker&logoColor=white)](#sandbox-launcher)
+[![Interactive sbx Menu](https://img.shields.io/badge/%F0%9F%96%A5%EF%B8%8F_Interactive_sbx_Launcher-deploy--sandbox-10B981?style=for-the-badge)](#sandbox-launcher)
 
 [![Run on Google Cloud](https://deploy.cloud.run/button.svg)](https://deploy.cloud.run/?git_repo=https://github.com/bhakareashutosh/terraform-adk-agent&dir=tf-automation-agent)
-
-[![Open in Cloud Shell](https://img.shields.io/badge/%E2%96%B6_Open_Docker_Sandbox_in_Cloud_Shell-1A73E8?style=for-the-badge&logo=googlecloud&logoColor=white)](https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/bhakareashutosh/terraform-adk-agent&cloudshell_working_dir=tf-automation-agent)
-[![Interactive Deploy Menu](https://img.shields.io/badge/%F0%9F%90%B3_Deploy_Menu_Script-deploy--sandbox-10B981?style=for-the-badge&logo=docker&logoColor=white)](#sandbox-launcher)
+[![Open in Cloud Shell](https://img.shields.io/badge/%E2%96%B6_Open_in_Cloud_Shell-1A73E8?style=for-the-badge&logo=googlecloud&logoColor=white)](https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/bhakareashutosh/terraform-adk-agent&cloudshell_working_dir=tf-automation-agent)
 
 <!-- INTERACTIVE QUICK-NAVIGATION ACTION BUTTONS -->
 ### ⚡ Quick Navigation
@@ -50,8 +51,8 @@ Writing Terraform Infrastructure-as-Code (IaC) manually takes time, deep provide
 | 🐢 **Slow IaC authoring** across AWS, GCP, and local providers | 🤖 **Gemini + Google ADK** translates plain-English architecture requests into clean, modular `.tf` HCL files in seconds. |
 | 💥 **Hallucinated or invalid Terraform syntax** | 🔍 **Automated Verification Loop** runs `terraform fmt`, `init`, `validate`, and `plan` automatically—and self-corrects errors before showing you results. |
 | 🚨 **Risk of unapproved cloud changes or deletions** | 🛡️ **Mandatory Human Approval Gate** summarizes every resource addition/modification/deletion in **Marathi (मराठी)** and blocks `terraform apply` / `destroy` until you explicitly reply **`हो`**, **`मंजूर`**, or **`approve`**. |
-| 🗣️ **Language barrier in cloud DevOps tooling** | 🇮🇳 **Native Marathi Conversational AI** — ask in Marathi, Hinglish, or English; the ADK agent explains Terraform plans clearly in Marathi Devanagari while writing 100% valid HCL code. |
-| 🧩 **"Works on my machine" CLI version conflicts** | 🐳 **1-Click Deployable Docker Sandbox** bundles Python 3.12, Google ADK Web UI, and HashiCorp Terraform CLI—launchable via `deploy-sandbox.ps1`/`.sh`, `docker compose`, or Google Cloud Run. |
+| 🗣️ **Language barrier in cloud DevOps tooling** | 🇮🇳 **Native Marathi Conversational AI** — ask in Marathi, Hinglish, or English; the ADK agent explains Terraform plans in Marathi Devanagari and offers the option to deploy inside **Docker Sandbox (`sbx`)** or directly on Cloud. |
+| 🧩 **Unsafe host access & CLI conflicts** | 📦 **Docker Sandboxes (`sbx`) microVM Isolation** — runs inside a dedicated microVM with its own private kernel and private Docker daemon (`sbx create` / `sbxenv.yaml`), never exposing your host Docker socket. |
 
 <br />
 
@@ -123,17 +124,18 @@ sequenceDiagram
 ```text
 terraform-adk-agent-main/
 ├── 📄 README.md                              # Complete visual guide, architecture & multi-cloud setup docs
-├── 🚀 deploy-sandbox.ps1                     # Interactive Windows menu to deploy Local Docker or GCP Cloud Run Sandbox
-├── 🚀 deploy-sandbox.sh                      # Interactive Linux/macOS menu to deploy Local Docker or GCP Cloud Run Sandbox
+├── 📦 sbxenv.yaml                            # Declarative Docker Sandboxes (`sbx env`) microVM specification
+├── 🚀 deploy-sandbox.ps1                     # Interactive Windows launcher for `sbx` (Local & `--cloud`), Compose & Cloud Run
+├── 🚀 deploy-sandbox.sh                      # Interactive Linux/macOS launcher for `sbx` (Local & `--cloud`) & Compose
 ├── 🙈 .gitignore                             # Root Git rules excluding .env secrets, .tfstate & Python caches
 ├── 🎨 assets/                                # Animated SVG diagrams & visual components for documentation
 │   ├── hero-banner.svg                       # Animated neon hero banner & live command bar
 │   ├── workflow-pipeline.svg                 # Animated 5-stage agent execution & approval pipeline
-│   ├── terminal-demo.svg                     # Animated Marathi interactive session walkthrough
+│   ├── terminal-demo.svg                     # Animated Marathi + `sbx` interactive session walkthrough
 │   └── section-divider.svg                   # Animated gradient section divider
 └── 📦 tf-automation-agent/                   # Dockerized ADK application root
     ├── 🐳 Dockerfile                         # Builds Python 3.12 + HashiCorp Terraform CLI + ADK Web server
-    ├── 🧩 docker-compose.yml                 # 1-command local Docker Sandbox setup with persistent volume
+    ├── 🧩 docker-compose.yml                 # Service definition run inside `sbx` microVM's private Docker engine
     ├── ☁️ app.json                           # 1-click "Run on Google Cloud" button deployment descriptor
     ├── 📋 requirements.txt                   # Python dependencies (google-adk>=1.0.0)
     ├── 📝 .env.example                       # Ready-to-copy template for Gemini & Cloud credentials
@@ -143,7 +145,7 @@ terraform-adk-agent-main/
     │   └── .gitkeep                          # Keeps the empty workspace folder tracked in Git
     └── 🧠 terraform_agent/                   # Google ADK Python Agent package
         ├── __init__.py                       # Exports root_agent for automatic ADK CLI/Web discovery
-        └── agent.py                          # Marathi AI instructions, sandbox guardrails & 5 Terraform tools
+        └── agent.py                          # Marathi AI chat + `sbx` microVM & Terraform human-gated tools
 ```
 
 ### 🔍 Deep Dive Into Each Core File
@@ -152,18 +154,15 @@ terraform-adk-agent-main/
 <summary><b>1️⃣ <code>tf-automation-agent/terraform_agent/agent.py</code> — The Agent Brain & Tools</b> (Click to collapse/expand)</summary>
 <br />
 
-This is the core implementation file containing the Marathi conversational instructions and five tools:
+This is the core implementation file containing the Marathi conversational instructions and eight tools (Terraform + Docker Sandboxes `sbx`):
 
-* **Workspace Initialization**: Resolves `WORKSPACE_DIR` (`/app/workspace` inside Docker, or `tf-automation-agent/workspace` locally on Windows/macOS/Linux) and blocks path traversal via `target.is_relative_to(WORKSPACE_DIR)`.
-* **`list_tf_files()`**: Lists existing `.tf` configurations inside the sandboxed workspace.
-* **`write_tf_file(filename, content)`**: Validates `.tf` extension and writes UTF-8 HCL configurations safely inside `WORKSPACE_DIR`.
-* **`verify_terraform()`**: Runs four sequential CLI checks inside `WORKSPACE_DIR`:
-  1. `terraform fmt -recursive` *(formats HCL cleanly)*
-  2. `terraform init -input=false` *(downloads provider plugins)*
-  3. `terraform validate` *(checks schema & syntax validity)*
-  4. `terraform plan -input=false -no-color` *(calculates exact infrastructure diff)*
-* **`apply_terraform(user_confirmed)` & `destroy_terraform(user_confirmed)`**: Abort immediately if `user_confirmed` is `False`. Execute `terraform apply` or `terraform destroy` only after explicit human approval in Marathi (`हो`, `होय`, `मंजूर`) or English (`yes`, `approve`).
-* **`root_agent`**: Instantiates `google.adk.agents.Agent` (defaulting to `gemini-2.5-flash`) configured to converse naturally in **Marathi (मराठी)** while authoring valid HCL code.
+* **Workspace Initialization**: Resolves `WORKSPACE_DIR` (`/app/workspace` inside Docker/`sbx`, or `tf-automation-agent/workspace` locally) and blocks path traversal via `target.is_relative_to(WORKSPACE_DIR)`.
+* **`list_tf_files()` & `write_tf_file(filename, content)`**: Lists and writes validated `.tf` HCL configurations safely inside `WORKSPACE_DIR`.
+* **`verify_terraform()`**: Runs `terraform fmt -recursive`, `terraform init -input=false`, `terraform validate`, and `terraform plan -input=false -no-color`.
+* **`check_sbx_status()`**: Checks `sbx --version` & `sbx ls` to inspect active **Docker Sandboxes (`sbx`)** microVMs (or returns OS-specific `sbx` install instructions).
+* **`deploy_to_sbx_sandbox(user_confirmed, sandbox_name, use_cloud, ...)` & `remove_sbx_sandbox(...)`**: Human-gated tools (`"sbx मंजूर"` required) that spin up an isolated **`sbx` microVM** (`sbx create`), execute infrastructure provisioning inside the microVM's private kernel/Docker engine (`sbx exec`), and publish ports (`sbx port publish`).
+* **`apply_terraform(user_confirmed)` & `destroy_terraform(user_confirmed)`**: Human-gated tools (`"हो"` / `"मंजूर"` / `"approve"` required) for direct Terraform provisioning and teardown.
+* **`root_agent`**: Instantiates `google.adk.agents.Agent` (`gemini-2.5-flash`) configured to always chat in **Marathi (मराठी)** and always offer **Option 1: Deploy in Docker Sandbox (`sbx`)** alongside **Option 2: Direct Terraform Apply**.
 
 </details>
 
@@ -203,28 +202,62 @@ Mounted from your host machine (`./workspace:/app/workspace`) when running in Do
 <a id="sandbox-launcher"></a>
 <a id="local-setup"></a>
 
-## 🐳 Fastest Way: Interactive Docker Sandbox Launcher
+## 📦 Setup Guide 0: Deploy with Docker Sandboxes (`sbx` microVM)
 
-Run the interactive launcher from the project root to deploy this Docker Sandbox **either locally (Docker Compose)** or **remotely on Google Cloud Run (no local Docker required)**:
+**Docker Sandboxes (`sbx`)** runs AI agents inside an **isolated microVM** with its own kernel and private Docker engine—either locally via hardware hypervisor or remotely on Docker Cloud (`--cloud`) without exposing your host Docker daemon.
+
+### 1. Install `sbx` CLI & Authenticate
+```powershell
+# Windows (WinGet):
+winget install Docker.sbx
+
+# macOS (Homebrew):
+brew trust docker/tap && brew install docker/tap/sbx
+
+# Linux:
+curl -fsSL https://get.docker.com | sudo SBX=1 sh
+```
+Then authenticate once:
+```bash
+sbx login
+```
+
+### 2. Launch via Interactive `sbx` Menu (or Direct `sbx` Commands)
 
 ```powershell
-# Windows (PowerShell):
-.\deploy-sandbox.ps1
-
-# macOS / Linux:
-chmod +x deploy-sandbox.sh && ./deploy-sandbox.sh
+# Interactive Menu (Local sbx microVM, sbx --cloud, Declarative sbxenv.yaml, or Remove):
+.\deploy-sandbox.ps1          # Windows PowerShell
+./deploy-sandbox.sh           # macOS / Linux
 ```
 
-Or spin up the local Docker Sandbox in one command with **Docker Compose**:
+<details open>
+<summary><b>⚡ Direct <code>sbx</code> CLI Commands (Local microVM &amp; Cloud microVM)</b></summary>
+
 ```bash
-cd tf-automation-agent
-cp .env.example .env   # Add your GOOGLE_API_KEY
-docker compose up --build -d
+# Option A: Local microVM Sandbox (port 8000 forwarded to localhost:8000)
+sbx create --name tf-adk-sbx --publish 8000:8000 shell ./tf-automation-agent
+sbx exec tf-adk-sbx -- docker compose up --build -d
+sbx port ls tf-adk-sbx
+
+# Option B: Remote Docker Cloud Sandbox (--cloud) with Public URL
+sbx create --cloud --name tf-adk-sbx shell ./tf-automation-agent
+sbx exec tf-adk-sbx -- docker compose up --build -d
+sbx port publish --cloud tf-adk-sbx 8000
+
+# Option C: Declarative sbxenv.yaml
+sbx env plan
+sbx env create
+sbx exec terraform-adk-sbx -- docker compose up --build -d
+
+# Manage / Tear Down anytime:
+sbx ls
+sbx rm --force tf-adk-sbx
 ```
+</details>
 
 ---
 
-## 💻 Manual Setup Guide 1: Local Machine (Docker or Native Python)
+## 💻 Manual Setup Guide 1: Local Machine (Standard Docker or Native Python)
 
 [![Option A: Docker](https://img.shields.io/badge/Option_A-Docker_(Recommended)-2496ED?style=for-the-badge&logo=docker&logoColor=white)](#local-docker)
 [![Option B: Native Python](https://img.shields.io/badge/Option_B-Native_Python_CLI-3776AB?style=for-the-badge&logo=python&logoColor=white)](#local-python)
