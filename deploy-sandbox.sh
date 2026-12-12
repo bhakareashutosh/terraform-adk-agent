@@ -56,9 +56,8 @@ case "${CHOICE}" in
   2)
     ensure_sbx_cli
     ensure_env_file
-    sbx create --cloud --name "${SANDBOX_NAME}" shell "${AGENT_DIR}"
-    sbx exec "${SANDBOX_NAME}" -- docker compose up --build -d
-    sbx port publish --cloud "${SANDBOX_NAME}" 8000
+    sbx --cloud create --name "${SANDBOX_NAME}" shell
+    sbx --cloud port publish "${SANDBOX_NAME}" 8000
     ;;
   3)
     ensure_sbx_cli

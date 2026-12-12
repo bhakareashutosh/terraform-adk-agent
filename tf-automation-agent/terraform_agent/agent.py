@@ -23,7 +23,7 @@ except (PermissionError, OSError):
     WORKSPACE_DIR = (Path(__file__).parent.parent / "workspace").resolve()
     WORKSPACE_DIR.mkdir(parents=True, exist_ok=True)
 
-_SANDBOX_NAME_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,62}$")
+_SANDBOX_NAME_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9-]{0,61}[a-zA-Z0-9]$")
 
 
 def _safe_path(filename: str) -> Path:
@@ -36,8 +36,8 @@ def _safe_path(filename: str) -> Path:
 def _validate_sandbox_name(name: str) -> str | None:
     if not _SANDBOX_NAME_RE.fullmatch(name):
         return (
-            "Error: Invalid sandbox_name. Use letters, numbers, hyphens, underscores, "
-            "or dots (1-63 chars, starting with alphanumeric)."
+            "Error: Invalid sandbox_name. Use 2-63 letters, numbers, or hyphens "
+            "(starting and ending with alphanumeric)."
         )
     return None
 
@@ -214,12 +214,19 @@ def deploy_to_sbx_sandbox(
         )
 
     logs = []
-    create_cmd = ["sbx", "create", "--name", sandbox_name]
     if use_cloud:
-        create_cmd.append("--cloud")
+        create_cmd = ["sbx", "--cloud", "create", "--name", sandbox_name, "shell"]
     else:
-        create_cmd.extend(["--publish", f"{int(host_port)}:{int(sandbox_port)}"])
-    create_cmd.extend(["shell", str(WORKSPACE_DIR)])
+        create_cmd = [
+            "sbx",
+            "create",
+            "--name",
+            sandbox_name,
+            "--publish",
+            f"{int(host_port)}:{int(sandbox_port)}",
+            "shell",
+            str(WORKSPACE_DIR),
+        ]
 
     try:
         res_create = subprocess.run(create_cmd, capture_output=True, text=True, timeout=180)
@@ -231,12 +238,13 @@ def deploy_to_sbx_sandbox(
             "terraform init -input=false && terraform apply -auto-approve -input=false -no-color; "
             "else echo 'Terraform CLI not preinstalled in base shell template; mount or install terraform kit.'; fi"
         )
-        exec_cmd = ["sbx", "exec", sandbox_name, "--", "bash", "-lc", tf_script]
+        exec_base = ["sbx", "--cloud", "exec"] if use_cloud else ["sbx", "exec"]
+        exec_cmd = [*exec_base, sandbox_name, "--", "bash", "-lc", tf_script]
         res_exec = subprocess.run(exec_cmd, capture_output=True, text=True, timeout=300)
         logs.append(f"$ {' '.join(exec_cmd)}\n{res_exec.stdout}\n{res_exec.stderr}")
 
         if use_cloud:
-            port_cmd = ["sbx", "port", "publish", "--cloud", sandbox_name, str(int(sandbox_port))]
+            port_cmd = ["sbx", "--cloud", "port", "publish", sandbox_name, str(int(sandbox_port))]
         else:
             port_cmd = ["sbx", "port", "ls", sandbox_name]
         res_port = subprocess.run(port_cmd, capture_output=True, text=True, timeout=60)

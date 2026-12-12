@@ -240,9 +240,8 @@ sbx exec tf-adk-sbx -- docker compose up --build -d
 sbx port ls tf-adk-sbx
 
 # Option B: Remote Docker Cloud Sandbox (--cloud) with Public URL
-sbx create --cloud --name tf-adk-sbx shell ./tf-automation-agent
-sbx exec tf-adk-sbx -- docker compose up --build -d
-sbx port publish --cloud tf-adk-sbx 8000
+sbx --cloud create --name tf-adk-sbx shell
+sbx --cloud port publish tf-adk-sbx 8000
 
 # Option C: Declarative sbxenv.yaml
 sbx env plan

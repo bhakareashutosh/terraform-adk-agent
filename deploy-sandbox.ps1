@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Interactive launcher to deploy the Marathi ADK Terraform Agent inside a
   Docker Sandbox (`sbx` microVM — Local or Docker Cloud), Docker Compose, or GCP Cloud Run.
@@ -90,11 +90,9 @@ switch ($Mode) {
         if (-not (Ensure-SbxCli)) { exit 1 }
         Ensure-EnvFile
         Write-Host "-> Creating remote Docker Cloud microVM sandbox [$SandboxName] (sbx --cloud)..." -ForegroundColor Cyan
-        sbx create --cloud --name $SandboxName shell $AgentDir
-        Write-Host "-> Building & launching Marathi ADK Terraform Agent in cloud microVM..." -ForegroundColor Cyan
-        sbx exec $SandboxName -- docker compose up --build -d
+        sbx --cloud create --name $SandboxName shell
         Write-Host "-> Publishing cloud port 8000..." -ForegroundColor Cyan
-        sbx port publish --cloud $SandboxName 8000
+        sbx --cloud port publish $SandboxName 8000
     }
     "sbx-env" {
         if (-not (Ensure-SbxCli)) { exit 1 }
