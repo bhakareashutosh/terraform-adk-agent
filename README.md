@@ -9,7 +9,7 @@
 <!-- TECH STACK BADGES -->
 [![Google ADK](https://img.shields.io/badge/Google_ADK-1.0%2B-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://google.github.io/adk-docs/)
 [![Gemini AI](https://img.shields.io/badge/Gemini_AI-Powered-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](https://aistudio.google.com/)
-[![Marathi Chat](https://img.shields.io/badge/%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80_AI-Marathi_Chat-F97316?style=for-the-badge)](#overview)
+[![Marathi + English AI](https://img.shields.io/badge/%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80_%2B_English-Dual_Language_AI-F97316?style=for-the-badge)](#overview)
 [![Terraform](https://img.shields.io/badge/Terraform-HCL_IaC-844FBA?style=for-the-badge&logo=terraform&logoColor=white)](https://developer.hashicorp.com/terraform)
 [![Docker Sandboxes sbx](https://img.shields.io/badge/Docker_Sandboxes-sbx_microVM-2496ED?style=for-the-badge&logo=docker&logoColor=white)](#sandbox-launcher)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
@@ -51,7 +51,7 @@ Writing Terraform Infrastructure-as-Code (IaC) manually takes time, deep provide
 | 🐢 **Slow IaC authoring** across AWS, GCP, and local providers | 🤖 **Gemini + Google ADK** translates plain-English architecture requests into clean, modular `.tf` HCL files in seconds. |
 | 💥 **Hallucinated or invalid Terraform syntax** | 🔍 **Automated Verification Loop** runs `terraform fmt`, `init`, `validate`, and `plan` automatically—and self-corrects errors before showing you results. |
 | 🚨 **Risk of unapproved cloud changes or deletions** | 🛡️ **Mandatory Human Approval Gate** summarizes every resource addition/modification/deletion in **Marathi (मराठी)** and blocks `terraform apply` / `destroy` until you explicitly reply **`हो`**, **`मंजूर`**, or **`approve`**. |
-| 🗣️ **Language barrier in cloud DevOps tooling** | 🇮🇳 **Native Marathi Conversational AI** — ask in Marathi, Hinglish, or English; the ADK agent explains Terraform plans in Marathi Devanagari and offers the option to deploy inside **Docker Sandbox (`sbx`)** or directly on Cloud. |
+| 🗣️ **Language flexibility in cloud DevOps tooling** | 🇮🇳🇬🇧 **Dual Language Options (Marathi मराठी & English)** — choose **`terraform_agent`** *(Bilingual)*, **`terraform_agent_marathi`** *(मराठी)*, or **`terraform_agent_english`** *(English)* directly in the ADK Web UI dropdown, or switch languages mid-chat anytime! |
 | 🧩 **Unsafe host access & CLI conflicts** | 📦 **Docker Sandboxes (`sbx`) microVM Isolation** — runs inside a dedicated microVM with its own private kernel and private Docker daemon (`sbx create` / `sbxenv.yaml`), never exposing your host Docker socket. |
 
 <br />

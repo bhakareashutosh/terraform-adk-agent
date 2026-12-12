@@ -12,6 +12,7 @@ services:
       - WORKSPACE_DIR=/app/workspace
       - TF_DATA_DIR=/tmp/.terraform
       - MODEL_NAME=${MODEL_NAME:-gemini-2.5-flash}
+      - ADK_CHAT_LANGUAGE=${ADK_CHAT_LANGUAGE:-bilingual}
     volumes:
       - ./workspace:/app/workspace
     restart: unless-stopped
