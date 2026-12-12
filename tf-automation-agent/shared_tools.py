@@ -184,7 +184,7 @@ def check_sbx_status() -> str:
             "- Windows: winget install Docker.sbx\n"
             "- macOS:   brew trust docker/tap && brew install docker/tap/sbx\n"
             "- Linux:   curl -fsSL https://get.docker.com | sudo SBX=1 sh\n"
-            "Then run: sbx login && ./deploy-sandbox.sh (or .\\deploy-sandbox.ps1)"
+            "Then run: sbx daemon start --detach --policy allow-all && sbx login && sbx env create sbxenv.yaml"
         )
     outputs = []
     for cmd in [["sbx", "--version"], ["sbx", "ls"]]:
@@ -258,6 +258,13 @@ def deploy_to_sbx_sandbox(
     try:
         res_create = subprocess.run(create_cmd, capture_output=True, text=True, timeout=180)
         logs.append(f"$ {' '.join(create_cmd)}\n{res_create.stdout}\n{res_create.stderr}")
+
+        # Ensure outbound network traffic (HashiCorp, Terraform Registry, Cloud APIs) is not blocked
+        if use_cloud:
+            policy_cmd = ["sbx", "--cloud", "policy", "init", "allow-all", "--sandbox", sandbox_name]
+        else:
+            policy_cmd = ["sbx", "policy", "allow", "network", "--sandbox", sandbox_name, "--protocol", "tcp,udp", "**"]
+        subprocess.run(policy_cmd, capture_output=True, text=True, timeout=30)
 
         tf_script = (
             "if command -v terraform >/dev/null 2>&1; then "

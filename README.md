@@ -18,7 +18,7 @@
 ### 🚀 Deploy in Docker Sandbox (`sbx` microVM) or Cloud
 
 [![Deploy with Docker sbx](https://img.shields.io/badge/%F0%9F%93%A6_Deploy_in_Docker_Sandbox_(sbx)-2496ED?style=for-the-badge&logo=docker&logoColor=white)](#sandbox-launcher)
-[![Interactive sbx Menu](https://img.shields.io/badge/%F0%9F%96%A5%EF%B8%8F_Interactive_sbx_Launcher-deploy--sandbox-10B981?style=for-the-badge)](#sandbox-launcher)
+[![Declarative sbxenv.yaml](https://img.shields.io/badge/%F0%9F%93%84_Declarative_sbxenv.yaml-10B981?style=for-the-badge)](#sandbox-launcher)
 
 [![Run on Google Cloud](https://deploy.cloud.run/button.svg)](https://deploy.cloud.run/?git_repo=https://github.com/bhakareashutosh/terraform-adk-agent&dir=tf-automation-agent)
 [![Open in Cloud Shell](https://img.shields.io/badge/%E2%96%B6_Open_in_Cloud_Shell-1A73E8?style=for-the-badge&logo=googlecloud&logoColor=white)](https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/bhakareashutosh/terraform-adk-agent&cloudshell_working_dir=tf-automation-agent)
@@ -125,8 +125,6 @@ sequenceDiagram
 terraform-adk-agent-main/
 ├── 📄 README.md                              # Complete visual guide, architecture & multi-cloud setup docs
 ├── 📦 sbxenv.yaml                            # Declarative Docker Sandboxes (`sbx env`) microVM specification
-├── 🚀 deploy-sandbox.ps1                     # Interactive Windows launcher for `sbx` (Local & `--cloud`), Compose & Cloud Run
-├── 🚀 deploy-sandbox.sh                      # Interactive Linux/macOS launcher for `sbx` (Local & `--cloud`) & Compose
 ├── 🙈 .gitignore                             # Root Git rules excluding .env secrets, .tfstate & Python caches
 ├── 🎨 assets/                                # Animated SVG diagrams & visual components for documentation
 │   ├── hero-banner.svg                       # Animated neon hero banner & live command bar
@@ -137,15 +135,22 @@ terraform-adk-agent-main/
     ├── 🐳 Dockerfile                         # Builds Python 3.12 + HashiCorp Terraform CLI + ADK Web server
     ├── 🧩 docker-compose.yml                 # Service definition run inside `sbx` microVM's private Docker engine
     ├── ☁️ app.json                           # 1-click "Run on Google Cloud" button deployment descriptor
-    ├── 📋 requirements.txt                   # Python dependencies (google-adk>=1.0.0)
+    ├── 📋 requirements.txt                   # Python dependencies (google-adk>=2.0.0)
     ├── 📝 .env.example                       # Ready-to-copy template for Gemini & Cloud credentials
     ├── 🔐 .env                               # (You create this) Gemini API / Vertex AI & Cloud credentials
     ├── 🙈 .gitignore                         # App-level exclusions for local Terraform state & bytecode
+    ├── 🛠️ shared_tools.py                    # Shared Terraform & `sbx` tools + Bilingual/Marathi/English agent builder
     ├── 📁 workspace/                         # Sandboxed persistence directory mounted to /app/workspace
     │   └── .gitkeep                          # Keeps the empty workspace folder tracked in Git
-    └── 🧠 terraform_agent/                   # Google ADK Python Agent package
-        ├── __init__.py                       # Exports root_agent for automatic ADK CLI/Web discovery
-        └── agent.py                          # Marathi AI chat + `sbx` microVM & Terraform human-gated tools
+    ├── 🧠 terraform_agent/                   # Bilingual (Marathi मराठी + English) ADK Agent package
+    │   ├── __init__.py
+    │   └── agent.py
+    ├── 🧠 terraform_agent_marathi/           # Dedicated Marathi (मराठी) ADK Agent package
+    │   ├── __init__.py
+    │   └── agent.py
+    └── 🧠 terraform_agent_english/           # Dedicated English ADK Agent package
+        ├── __init__.py
+        └── agent.py
 ```
 
 ### 🔍 Deep Dive Into Each Core File
@@ -217,18 +222,39 @@ brew trust docker/tap && brew install docker/tap/sbx
 # Linux:
 curl -fsSL https://get.docker.com | sudo SBX=1 sh
 ```
-Then authenticate once:
+Then start the daemon & authenticate once:
 ```bash
+sbx daemon start --detach --policy allow-all
 sbx login
 ```
 
-### 2. Launch via Interactive `sbx` Menu (or Direct `sbx` Commands)
+### 2. Allow All Outbound Network Traffic in `sbx` (Prevent Blocked Packages & Providers)
 
-```powershell
-# Interactive Menu (Local sbx microVM, sbx --cloud, Declarative sbxenv.yaml, or Remove):
-.\deploy-sandbox.ps1          # Windows PowerShell
-./deploy-sandbox.sh           # macOS / Linux
+> [!IMPORTANT]
+> By default, `sbx` restricts outbound network traffic (`deny-all` or `balanced`), which can block `apt.releases.hashicorp.com`, `registry.terraform.io`, `pypi.org`, or cloud provider APIs (GCP / AWS). Note that `sbx` requires **`"**"`** (double asterisk) to match all hosts—a single `"*"` is rejected.
+
+```bash
+# A) Live Allow-All (works immediately WITHOUT stopping running sandboxes):
+sbx policy allow network --protocol tcp,udp "**"
+sbx policy refresh
+
+#    (Optional) Scope Allow-All ONLY to one specific sandbox:
+sbx policy allow network --sandbox tf-adk-sbx --protocol tcp,udp "**"
+
+# B) If you previously selected 'balanced' or 'deny-all', reset global policy to 'allow-all':
+sbx --no-input policy reset --force && sbx policy init allow-all
+
+# C) For Docker Cloud Sandboxes (--cloud):
+sbx --cloud policy init allow-all
+#    Or for a single cloud sandbox:
+sbx --cloud policy init allow-all --sandbox tf-adk-sbx
+
+# D) Check active rules or inspect what got blocked:
+sbx policy ls
+sbx policy log
 ```
+
+### 3. Deploy Inside `sbx` MicroVM
 
 <details open>
 <summary><b>⚡ Direct <code>sbx</code> CLI Commands (Local microVM &amp; Cloud microVM)</b></summary>
@@ -236,17 +262,19 @@ sbx login
 ```bash
 # Option A: Local microVM Sandbox (port 8000 forwarded to localhost:8000)
 sbx create --name tf-adk-sbx --publish 8000:8000 shell ./tf-automation-agent
-sbx exec tf-adk-sbx -- docker compose up --build -d
+sbx exec tf-adk-sbx sh -lc "docker compose up --build -d"
 sbx port ls tf-adk-sbx
 
 # Option B: Remote Docker Cloud Sandbox (--cloud) with Public URL
 sbx --cloud create --name tf-adk-sbx shell
+sbx --cloud cp ./tf-automation-agent tf-adk-sbx:/tmp/tf-automation-agent
+sbx --cloud exec tf-adk-sbx sh -lc "cd /tmp/tf-automation-agent && docker compose up --build -d"
 sbx --cloud port publish tf-adk-sbx 8000
 
 # Option C: Declarative sbxenv.yaml
-sbx env plan
-sbx env create
-sbx exec terraform-adk-sbx -- docker compose up --build -d
+sbx env plan sbxenv.yaml
+sbx env create sbxenv.yaml
+sbx exec terraform-adk-sbx sh -lc "docker compose up --build -d"
 
 # Manage / Tear Down anytime:
 sbx ls
@@ -613,6 +641,25 @@ Generate Terraform code (providers.tf, main.tf, variables.tf, outputs.tf) in us-
 ---
 
 ## 🛠️ Troubleshooting & FAQ
+
+<details open>
+<summary><b>❓ Network requests, <code>apt-get</code>, or Terraform providers get blocked inside <code>sbx</code></b></summary>
+<br />
+
+Docker Sandboxes (`sbx`) blocks unlisted domains when initialized with `balanced` or `deny-all`. Allow all outbound traffic with:
+```bash
+# Without stopping running sandboxes (note: "**" is required, not "*"):
+sbx policy allow network --protocol tcp,udp "**"
+sbx policy refresh
+
+# Or reset global local policy completely to allow-all:
+sbx --no-input policy reset --force && sbx policy init allow-all
+
+# For Cloud Sandboxes (--cloud):
+sbx --cloud policy init allow-all
+```
+Use `sbx policy log` anytime to view blocked hostname requests.
+</details>
 
 <details>
 <summary><b>❓ <code>Terraform CLI not found</code> when running locally</b></summary>
