@@ -2,11 +2,11 @@
   <defs>
     <style>
       .term-font {
-        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, 'Nirmala UI', sans-serif;
         font-size: 14px;
       }
       .term-title {
-        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Nirmala UI', sans-serif;
         font-size: 13px;
         font-weight: 600;
         fill: #94A3B8;
@@ -40,12 +40,12 @@
   <circle cx="24" cy="22" r="6" fill="#EF4444"/>
   <circle cx="44" cy="22" r="6" fill="#F59E0B"/>
   <circle cx="64" cy="22" r="6" fill="#10B981"/>
-  <text x="525" y="27" text-anchor="middle" class="term-title">adk web — terraform_agent interactive session (localhost:8000)</text>
+  <text x="525" y="27" text-anchor="middle" class="term-title">adk web — terraform_agent मराठी संवाद (Marathi Interactive Docker Sandbox)</text>
 
   <!-- Line 1: User Prompt -->
   <g class="l1" transform="translate(30, 80)">
     <text class="term-font" fill="#38BDF8" font-weight="bold">User  &#9656;</text>
-    <text x="75" class="term-font" fill="#F8FAFC">"Create a private AWS S3 bucket with versioning and AES256 encryption in us-east-1"</text>
+    <text x="75" class="term-font" fill="#F8FAFC">"us-east-1 मध्ये versioning आणि AES256 encryption असलेली private S3 bucket तयार कर"</text>
   </g>
 
   <!-- Line 2: Tool Call write_tf_file -->
@@ -60,23 +60,23 @@
     <text x="65" class="term-font" fill="#67E8F9">verify_terraform() &#8594; fmt &#10003;  |  init &#10003;  |  validate &#10003;  |  plan &#10003;</text>
   </g>
 
-  <!-- Line 4: Plan Summary Box -->
+  <!-- Line 4: Marathi Plan Summary Box -->
   <g class="l4" transform="translate(30, 182)">
     <rect x="65" y="0" width="935" height="62" rx="8" fill="#0F172A" stroke="#1E293B"/>
-    <text x="82" y="24" class="term-font" fill="#E2E8F0">Agent &#9656; Plan verified! Terraform will perform the following actions:</text>
-    <text x="82" y="47" class="term-font" fill="#34D399">+ aws_s3_bucket.app_storage   + bucket_versioning   + server_side_encryption   (Plan: 3 to add, 0 to destroy)</text>
+    <text x="82" y="24" class="term-font" fill="#E2E8F0">Agent &#9656; Terraform प्लॅन यशस्वीरित्या तपासला गेला आहे! खालील ३ नवीन रिसोर्सेस तयार होतील:</text>
+    <text x="82" y="47" class="term-font" fill="#34D399">+ aws_s3_bucket.app_storage   + bucket_versioning   + server_side_encryption   (3 नव्याने तयार, 0 नष्ट)</text>
   </g>
 
-  <!-- Line 5: Approval Prompt -->
+  <!-- Line 5: Marathi Approval Prompt -->
   <g class="l5" transform="translate(30, 272)">
     <text class="term-font" fill="#FBBF24" font-weight="bold">Gate  &#9656;</text>
-    <text x="75" class="term-font" fill="#FDE68A">Do you want to apply this Terraform plan? Reply "yes" or "approve" to proceed.</text>
+    <text x="75" class="term-font" fill="#FDE68A">हा Terraform प्लॅन लागू (apply) करण्यासाठी कृपया "हो", "मंजूर" किंवा "approve" असा रिप्लाय द्या.</text>
   </g>
 
-  <!-- Line 6: User Approval -->
+  <!-- Line 6: User Marathi Approval -->
   <g class="l6" transform="translate(30, 308)">
     <text class="term-font" fill="#38BDF8" font-weight="bold">User  &#9656;</text>
-    <text x="75" class="term-font" fill="#34D399" font-weight="bold">approve</text>
+    <text x="75" class="term-font" fill="#34D399" font-weight="bold">हो, मंजूर</text>
   </g>
 
   <!-- Line 7: Apply Tool Call -->
@@ -85,9 +85,9 @@
     <text x="65" class="term-font" fill="#6EE7B7">apply_terraform(user_confirmed=True) &#8594; Running terraform apply -auto-approve ...</text>
   </g>
 
-  <!-- Line 8: Final Success -->
+  <!-- Line 8: Final Success in Marathi -->
   <g class="l8" transform="translate(30, 376)">
     <text class="term-font" fill="#10B981" font-weight="bold">Done  &#9656;</text>
-    <text x="75" class="term-font" fill="#A7F3D0">APPLY SUCCESSFUL! Resources: 3 added, 0 changed, 0 destroyed. State saved to workspace.</text>
+    <text x="75" class="term-font" fill="#A7F3D0">अभिनंदन! सर्व ३ रिसोर्सेस यशस्वीरित्या तयार झाले आहेत आणि state फाईल सेव्ह झाली आहे.</text>
   </g>
 </svg>

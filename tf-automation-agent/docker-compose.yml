@@ -1,0 +1,17 @@
+services:
+  terraform-sandbox:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: adk-terraform-sandbox
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - WORKSPACE_DIR=/app/workspace
+      - TF_DATA_DIR=/tmp/.terraform
+      - MODEL_NAME=${MODEL_NAME:-gemini-2.5-flash}
+    volumes:
+      - ./workspace:/app/workspace
+    restart: unless-stopped

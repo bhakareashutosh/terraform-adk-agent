@@ -1,0 +1,36 @@
+{
+  "name": "adk-terraform-agent",
+  "description": "Marathi-enabled Google ADK Terraform Automation Agent inside a Docker Sandbox",
+  "options": {
+    "allow-unauthenticated": true,
+    "memory": "2Gi",
+    "cpu": "2",
+    "port": 8000
+  },
+  "env": {
+    "GOOGLE_API_KEY": {
+      "description": "Google AI Studio Gemini API Key (from https://aistudio.google.com/apikey)",
+      "required": true
+    },
+    "GOOGLE_GENAI_USE_VERTEXAI": {
+      "description": "Set FALSE for Google AI Studio API Key or TRUE for Vertex AI",
+      "value": "FALSE",
+      "required": false
+    },
+    "MODEL_NAME": {
+      "description": "Gemini model ID supporting Marathi chat & tool calling",
+      "value": "gemini-2.5-flash",
+      "required": false
+    },
+    "WORKSPACE_DIR": {
+      "description": "Sandboxed directory for Terraform .tf files and state",
+      "value": "/app/workspace",
+      "required": false
+    },
+    "TF_DATA_DIR": {
+      "description": "Fast container directory for Terraform provider plugins",
+      "value": "/tmp/.terraform",
+      "required": false
+    }
+  }
+}
